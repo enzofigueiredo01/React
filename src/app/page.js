@@ -1,10 +1,33 @@
+'use client';
+
+import { useState } from 'react';
 import Image from "next/image";
 import styles from "./page.module.css";
 
+function Estrelas(props) {
+  return (
+    <div className={styles.starsContainer}>
+      {props.quantidade >= 1 && <span>⭐</span>}
+      {props.quantidade >= 2 && <span>⭐</span>}
+      {props.quantidade >= 3 && <span>⭐</span>}
+      {props.quantidade >= 4 && <span>⭐</span>}
+      {props.quantidade >= 5 && <span>⭐</span>}
+    </div>
+  );
+}
+
 export default function Home() {
+  const [numero, setNumero] = useState(0);
+
+  function handleSubmit() {
+    alert('Avaliação feita com sucesso');
+  }
+
   return (
     <div className={styles.page}>
       <main className={styles.main}>
+        
+       
         <Image
           className={styles.logo}
           src="/next.svg"
@@ -13,53 +36,43 @@ export default function Home() {
           height={20}
           priority
         />
+
+        
         <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+          <h1>Formulário de Avaliação</h1>
+          
+          <div className={styles.formGroup}>
+            <label htmlFor="nota">Digite a nota do restaurante: </label>
+            <input
+              id="nota"
+              type="number"
+              value={numero}
+              onChange={(e) => setNumero(Number(e.target.value))}
+              min="1"
+              max="5"
+              className={styles.inputField}
+            />
+            <button onClick={handleSubmit} className={styles.primary}>
+              Enviar
+            </button>
+          </div>
+
+        
+          <Estrelas quantidade={numero} />
         </div>
+
+      
         <div className={styles.ctas}>
           <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
             className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+            href="https://nextjs.org/docs"
             target="_blank"
             rel="noopener noreferrer"
           >
             Documentation
           </a>
         </div>
+
       </main>
     </div>
   );
